@@ -1,18 +1,21 @@
-import React from 'react';
+import { lazy, Suspense } from 'react';
 import {
     Heart, Download, Play, MessageCircle, Shield, Flower,
-    Smile, Users, Brain, Mic, GraduationCap, CheckCircle2, Mail, Phone, Globe, MapPin,
+    Smile, Users, Brain, Mic, GraduationCap, CheckCircle2, Mail, Phone, Globe,
     FingerprintPattern
 } from 'lucide-react';
 import latter from "../assets/latter.png"
 import logo from '../assets/logo2.png'
 import { Link } from 'react-router';
+
+const Addy = lazy(() => import('../addy-character/AddyMascot'));
+
 const AddaLoveLandingPage = () => {
     return (
         <div className="min-h-screen bg-[#070514] text-white font-sans selection:bg-pink-500/30">
 
             {/* Navigation */}
-            <nav className="fixed w-full z-50 bg-[#070514]/80 backdrop-blur-md border-b border-white/5 py-4 px-6 md:px-12 flex justify-between items-center">
+            <nav className="fixed w-full z-50 bg-[#070514]/80 backdrop-blur-md border-b border-white/5 py-4 px-4 sm:px-6 lg:px-12 flex justify-between items-center">
                 <div className="flex items-center gap-1">
                     <img src={logo} alt="" className='h-8' />
                     <div className="relative flex items-center">
@@ -20,7 +23,7 @@ const AddaLoveLandingPage = () => {
                         <span className="text-lg font-black italic text-[#FF4D8D] ml-px">Love</span>
                     </div>
                 </div>
-                <div className="hidden md:flex items-center gap-6 text-sm text-gray-300 font-medium">
+                <div className="hidden md:flex items-center gap-3 lg:gap-6 text-sm text-gray-300 font-medium">
                     <a href="#" className="hover:text-pink-500 transition-colors border-b-2 border-pink-500 pb-1 text-white">Home</a>
                     <a href="#about" className="hover:text-pink-500 transition-colors">About</a>
                     <a href="#mission" className="hover:text-pink-500 transition-colors">Mission</a>
@@ -28,73 +31,66 @@ const AddaLoveLandingPage = () => {
                     <a href="#internship" className="hover:text-pink-500 transition-colors">Internship</a>
                     <a href="#footer" className="hover:text-pink-500 transition-colors">Contact</a>
                 </div>
-                <a href="/app-release.apk" download="AddaLove.apk" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 text-white px-8 py-3.5 rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(236,72,153,0.4)] flex items-center gap-2">
+                <a href="/app-release.apk" download="AddaLove.apk" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 text-white px-4 py-2.5 text-sm lg:px-8 lg:py-3.5 lg:text-base rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(236,72,153,0.4)] flex items-center gap-2">
                            Download <Download className="w-4 h-4" />
                         </a>
             </nav>
 
             {/* Hero Section */}
-            <section className="pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div className="space-y-6">
+            <section className="pt-24 pb-10 lg:pt-32 lg:pb-20 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 items-center justify-items-center lg:justify-items-start text-center lg:text-left">
+                <div className="contents lg:block lg:space-y-6">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-gray-300">
                         <Heart className="w-3 h-3 text-pink-500 fill-pink-500" />
                         <span>Connect • Relax • Feel Better</span>
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-                        Connect.<br />Relax.<br />
+                    <h1 className="text-[clamp(1.875rem,10vw,3.75rem)] lg:text-7xl font-bold leading-tight">
+                        Connect. <br className="hidden lg:block" />Relax.<br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">
                             Feel Better.
                         </span>
                     </h1>
-                    <p className="text-gray-400 text-lg max-w-md leading-relaxed">
+                    <p className="max-lg:order-2 text-gray-400 text-base sm:text-lg max-w-md leading-relaxed">
                         AddaLove is a social communication platform that helps people connect, have meaningful conversations, and create positive moments together.
                     </p>
-                    <div className="flex flex-wrap items-center gap-4 pt-4">
+                    <div className="max-lg:order-3 flex flex-wrap items-center gap-4 lg:pt-4">
                         <a href="/app-release.apk" download="AddaLove.apk" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 text-white px-8 py-3.5 rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(236,72,153,0.4)] flex items-center gap-2">
                            Download <Download className="w-4 h-4" />
                         </a>
                     </div>
                 </div>
 
-                {/* Hero Image & Floating Elements */}
-                <div className="relative">
-                    {/* Main Mascot */}
-                    <div className="relative z-10 flex justify-center">
-                        <img
-                            src="https://ik.imagekit.io/vn9p5q5si/99ebd125-88f9-4153-b907-45d3fda3eb83.png"
-                            alt="AddaLove Mascot"
-                            className="w-full max-w-[450px] object-contain drop-shadow-[0_0_40px_rgba(236,72,153,0.3)] animate-pulse-slow"
-                        />
+                {/* Reserve the stage while the character and artwork load. */}
+                <div className="relative isolate mx-auto w-full max-w-xl pointer-events-none select-none">
+                    <div className="mx-auto aspect-3/4 w-full max-w-[min(38svh,360px)] lg:max-w-[450px]">
+                        <Suspense fallback={null}>
+                            <Addy />
+                        </Suspense>
                     </div>
 
                     {/* Floating UI Elements */}
-                    <div className="absolute top-10 left-10 bg-white/5 backdrop-blur-md border border-white/10 px-4 py-2 rounded-2xl flex items-center gap-3 z-20 animate-bounce-slow">
+                    <div className="absolute top-[6%] left-0 sm:left-[4%] bg-white/5 backdrop-blur-md border border-white/10 px-3 py-2 rounded-2xl hidden sm:flex items-center gap-3">
                         <div className="w-8 h-8 rounded-full bg-gradient-to-r from-purple-400 to-pink-500 p-[1px]">
                             <div className="w-full h-full rounded-full bg-[#1a1a2e] flex items-center justify-center text-xs">👩🏽</div>
                         </div>
                         <span className="text-xs font-medium text-gray-200">Hello!</span>
                     </div>
 
-                    <div className="absolute top-20 right-0 bg-white/5 backdrop-blur-md border border-white/10 px-4 py-3 rounded-2xl flex items-center gap-3 z-20">
+                    <div className="absolute top-[12%] right-0 lg:max-xl:top-0 lg:max-xl:-right-3 bg-white/5 backdrop-blur-md border border-white/10 px-3 py-2 rounded-2xl hidden sm:flex items-center gap-3">
                         <span className="text-xs font-medium text-gray-200">Great to<br />meet you 💜</span>
                         <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 p-[1px]">
                             <div className="w-full h-full rounded-full bg-[#1a1a2e] flex items-center justify-center text-sm">👨🏻</div>
                         </div>
                     </div>
 
-                    <div className="absolute bottom-10 right-10 bg-white/5 backdrop-blur-md border border-white/10 px-5 py-3 rounded-2xl flex items-center gap-4 z-20">
+                    <div className="absolute bottom-[3%] right-0 lg:max-xl:-right-4 bg-white/5 backdrop-blur-md border border-white/10 px-4 py-2 rounded-2xl hidden sm:flex items-center gap-3">
                         <div className="bg-pink-500/20 p-2 rounded-full">
                             <Users className="w-6 h-6 text-pink-500" />
                         </div>
-                        <div>
-                            <p className="text-[10px] text-gray-400 uppercase tracking-wider">Building Connections</p>
-                            {/* <p className="text-lg font-bold">25K+</p>
-                            <p className="text-xs text-gray-400">Happy Users</p> */}
-                        </div>
+                        <p className="text-[10px] lg:max-xl:max-w-20 text-left text-gray-300 uppercase tracking-wider">Building Connections</p>
                     </div>
 
                     {/* Background Glow */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pink-600/20 blur-[100px] rounded-full z-0 pointer-events-none"></div>
+                    <div className="absolute inset-0 -z-10 bg-radial from-pink-600/20 via-purple-600/10 to-transparent to-70%"></div>
                 </div>
             </section>
 
