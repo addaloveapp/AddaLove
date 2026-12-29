@@ -1,0 +1,84 @@
+/* Addy mascot. Every class starts with "addy", so nothing leaks into your site. */
+
+/* JetBrains Mono SemiBold, only the letters used on the code panel (SIL Open Font License 1.1). */
+@font-face {
+  font-family: 'Addy Code';
+  font-weight: 600;
+  font-display: block;
+  src: url(data:font/woff2;base64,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) format('woff2');
+}
+
+.addy {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 1170 / 1040;
+  margin-inline: auto;
+  background: transparent;
+}
+
+.addy__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible; /* room for the happy jump */
+  pointer-events: none;
+}
+
+/* ---- code panel ---- */
+
+.addy__code { font-family: 'Addy Code', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-weight: 600; paint-order: stroke; stroke-width: 0.9; }
+.addy__code--bracket { fill: #c58bff; stroke: #c58bff; }
+.addy__code--pink { fill: #ff45c4; stroke: #ff45c4; }
+.addy__code--pale { fill: #cfc6ff; stroke: #cfc6ff; }
+.addy__code--white { fill: #f4f0ff; stroke: #f4f0ff; }
+.addy__code--blue { fill: #38b6ff; stroke: #38b6ff; }
+.addy__code--magenta { fill: #ee4bff; stroke: #ee4bff; }
+.addy__caret { fill: #ff8be4; animation: addy-caret 1.1s steps(1) infinite; }
+@keyframes addy-caret { 50% { opacity: 0; } }
+
+/* ---- rings, symbols, hearts ---- */
+
+.addy__comet { stroke-dasharray: 12 200; stroke-dashoffset: 13; animation: addy-comet 7s linear infinite; }
+@keyframes addy-comet { 0% { stroke-dashoffset: 13; } 45%, 100% { stroke-dashoffset: -101; } }
+
+.addy__drift { animation: addy-drift 6.5s ease-in-out infinite alternate; }
+@keyframes addy-drift {
+  from { transform: translate(0, calc(var(--drift) * -0.5)); }
+  to { transform: translate(calc(var(--drift) * 0.3), calc(var(--drift) * 0.5)); }
+}
+
+/* ---- particles ---- */
+
+.addy__particles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.addy__dot,
+.addy__star { position: absolute; aspect-ratio: 1; animation: addy-float 9s ease-in-out infinite; }
+.addy__dot { border-radius: 50%; background: currentColor; box-shadow: 0 0 10px 2px currentColor; }
+.addy__star { background: #f1e4ff; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
+@keyframes addy-float {
+  0%, 100% { transform: translate3d(0, 14px, 0) scale(0.7); opacity: 0.15; }
+  50% { transform: translate3d(8px, -16px, 0) scale(1.1); opacity: 0.9; }
+}
+
+/* ---- click areas ---- */
+
+.addy__hit { position: absolute; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.addy__hit--head { left: 28%; top: 5%; width: 43%; height: 42%; border-radius: 48%; }
+.addy__hit--heart { left: 49%; top: 48.5%; width: 12%; height: 11%; border-radius: 40%; }
+.addy__hit:focus-visible { outline: 3px solid #ff8be4; outline-offset: 3px; }
+
+/* ---- off screen or reduced motion: nothing runs ---- */
+
+.addy--asleep *,
+.addy--asleep .addy__dot,
+.addy--asleep .addy__star { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .addy *, .addy__dot, .addy__star { animation: none !important; }
+  .addy__comet, .addy__caret { display: none; }
+  .addy__dot, .addy__star { opacity: 0.5; }
+}
