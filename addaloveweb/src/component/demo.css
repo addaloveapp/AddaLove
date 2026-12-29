@@ -1,0 +1,42 @@
+/* Only for the preview page. */
+html { color-scheme: dark; }
+body { margin: 0; background: #0b0338; color: #fff; font: 17px/1.55 'Nunito', 'Segoe UI', system-ui, sans-serif; }
+
+.demo {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 24px clamp(18px, 5vw, 80px);
+  background: radial-gradient(60% 70% at 68% 45%, #240a78 0%, rgba(20, 5, 84, 0.7) 50%, transparent 100%), linear-gradient(#0b0338, #12055a);
+}
+/* soft hill and moon from the artwork */
+.demo::before, .demo::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; }
+.demo::before { left: -14%; bottom: -46vmin; width: 74%; height: 62vmin; background: linear-gradient(#3c0b9c, #1c0670 60%); transform: rotate(9deg); }
+.demo::after { right: -7%; bottom: -24vmin; width: 46vmin; height: 46vmin; background: linear-gradient(#24108a, #140760); }
+
+.demo h1 { margin: 0 0 14px; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.06; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.demo p { margin: 0 0 24px; max-width: 42ch; color: #d9ccff; }
+.demo__buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.demo__buttons button {
+  min-height: 44px; padding: 0 18px; border: 1.5px solid #8a55ff; border-radius: 22px;
+  background: rgba(40, 12, 130, 0.72); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.demo__buttons button:hover { background: #4a1cc4; }
+.demo__buttons button.is-on { background: #e0219f; border-color: #ff8be4; }
+.demo__buttons button:focus-visible { outline: 3px solid #ff8be4; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .demo { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 8px; padding-block: 20px 32px; }
+  .demo .addy { order: -1; max-width: 560px; }
+  .demo__text { text-align: center; }
+  .demo p { margin-inline: auto; }
+  .demo__buttons { justify-content: center; }
+}

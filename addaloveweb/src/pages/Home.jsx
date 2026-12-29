@@ -1,12 +1,14 @@
 import { lazy, Suspense } from 'react';
+import AddyDownloadButton from "../component/AddyDownloadButton"
 import {
-    Heart, Download, Play, MessageCircle, Shield, Flower,
+    Heart, MessageCircle, Shield, Flower,
     Smile, Users, Brain, Mic, GraduationCap, CheckCircle2, Mail, Phone, Globe,
     FingerprintPattern
 } from 'lucide-react';
 import latter from "../assets/latter.png"
 import logo from '../assets/logo2.png'
 import { Link } from 'react-router';
+import WhatIsAddaLove from '../component/WhatIsAddaLove';
 
 const Addy = lazy(() => import('../addy-character/AddyMascot'));
 
@@ -31,13 +33,11 @@ const AddaLoveLandingPage = () => {
                     <a href="#internship" className="hover:text-pink-500 transition-colors">Internship</a>
                     <a href="#footer" className="hover:text-pink-500 transition-colors">Contact</a>
                 </div>
-                <a href="/app-release.apk" download="AddaLove.apk" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 text-white px-4 py-2.5 text-sm lg:px-8 lg:py-3.5 lg:text-base rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(236,72,153,0.4)] flex items-center gap-2">
-                           Download <Download className="w-4 h-4" />
-                        </a>
+                <AddyDownloadButton href="/app-release.apk" download="AddaLove.apk" size="sm" placement="below" />
             </nav>
 
             {/* Hero Section */}
-            <section className="pt-24 pb-10 lg:pt-32 lg:pb-20 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 items-center justify-items-center lg:justify-items-start text-center lg:text-left">
+            <section className="pt-28 pb-10 lg:pt-32 lg:pb-20 px-6 md:px-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 items-center justify-items-center lg:justify-items-start text-center lg:text-left">
                 <div className="contents lg:block lg:space-y-6">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-gray-300">
                         <Heart className="w-3 h-3 text-pink-500 fill-pink-500" />
@@ -52,16 +52,17 @@ const AddaLoveLandingPage = () => {
                     <p className="max-lg:order-2 text-gray-400 text-base sm:text-lg max-w-md leading-relaxed">
                         AddaLove is a social communication platform that helps people connect, have meaningful conversations, and create positive moments together.
                     </p>
-                    <div className="max-lg:order-3 flex flex-wrap items-center gap-4 lg:pt-4">
-                        <a href="/app-release.apk" download="AddaLove.apk" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-90 text-white px-8 py-3.5 rounded-full font-semibold transition-all shadow-[0_0_20px_rgba(236,72,153,0.4)] flex items-center gap-2">
-                           Download <Download className="w-4 h-4" />
-                        </a>
-                    </div>
+                    <AddyDownloadButton
+                        href="/app-release.apk"
+                        download="AddaLove.apk"
+                        size="lg"
+                        className="max-lg:order-1 pt-10 lg:pt-16"
+                    />
                 </div>
 
                 {/* Reserve the stage while the character and artwork load. */}
                 <div className="relative isolate mx-auto w-full max-w-xl pointer-events-none select-none">
-                    <div className="mx-auto aspect-3/4 w-full max-w-[min(38svh,360px)] lg:max-w-[450px]">
+                    <div className="mx-auto aspect-3/4 w-full max-w-[clamp(150px,50svh_-_140px,320px)] lg:max-w-[450px]">
                         <Suspense fallback={null}>
                             <Addy />
                         </Suspense>
@@ -95,67 +96,8 @@ const AddaLoveLandingPage = () => {
             </section>
 
             {/* About Section */}
-            <section className="py-20 px-6 md:px-12 max-w-7xl mx-auto" id='about'>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div className="space-y-6">
-                        <h2 className="text-3xl md:text-4xl font-bold">
-                            What is <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">AddaLove?</span>
-                        </h2>
-                        <div className="space-y-4 text-gray-400 leading-relaxed">
-                            <p>
-                                AddaLove is a modern social communication platform designed to help people connect through genuine conversations, friendship, and shared experiences.
-                            </p>
-                            <p>
-                                Whether someone wants to relax after a busy day, meet new people, or simply enjoy a positive conversation, AddaLove provides a welcoming environment where communication comes first.
-                            </p>
-                            <p>
-                                The platform focuses on creating enjoyable and respectful interactions that help people feel connected.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    {/* Video/Image Card Component */}
-                    <div className="bg-[#110D26] rounded-[2rem] p-6 border border-white/5 relative overflow-hidden group">
-                        {/* Dark overlay for text readability */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#110D26] via-transparent to-transparent z-10"></div>
-
-                        <div className="relative z-20 mb-32">
-                            <h3 className="text-2xl font-bold mb-2">Adda<span className="text-pink-500">Love</span></h3>
-                            <p className="text-gray-300 max-w-[200px] text-sm">A place where conversations create connections.</p>
-                            <button className="mt-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-pink-500 transition-colors border border-white/20">
-                                <Play className="w-5 h-5 text-white ml-1" fill="currentColor" />
-                            </button>
-                        </div>
-
-                        {/* Simulated background image (using placeholder since original wasn't provided) */}
-                        <div className="absolute top-0 right-0 w-full h-full opacity-60 z-0">
-                            <img
-                                src="https://images.unsplash.com/photo-1529156069898-49953eb1b5e4?auto=format&fit=crop&q=80"
-                                alt="Friends laughing"
-                                className="w-full h-full object-cover object-right"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-r from-[#110D26] via-[#110D26]/80 to-transparent"></div>
-                        </div>
-
-                        {/* Bottom floating feature badges */}
-                        <div className="absolute bottom-6 left-6 right-6 z-20 grid grid-cols-2 lg:grid-cols-4 gap-3">
-                            {[
-                                { icon: MessageCircle, text: "Meaningful Conversations" },
-                                { icon: Shield, text: "Safe & Respectful Community" },
-                                { icon: Users, text: "Connect & Make Friends" },
-                                { icon: Heart, text: "Relax & Enjoy Every Moment" }
-                            ].map((item, idx) => (
-                                <div key={idx} className="bg-[#1A1635]/90 backdrop-blur-sm border border-purple-500/20 p-3 rounded-xl flex flex-col items-start gap-2">
-                                    <div className="bg-pink-500/20 p-1.5 rounded-lg">
-                                        <item.icon className="w-4 h-4 text-pink-500" />
-                                    </div>
-                                    <span className="text-[10px] font-medium text-gray-200 leading-tight">{item.text}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+            <section id='about'>
+                <WhatIsAddaLove/>
             </section>
 
             {/* Mission Section */}
