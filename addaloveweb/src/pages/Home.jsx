@@ -6,25 +6,32 @@ import {
     FingerprintPattern
 } from 'lucide-react';
 import latter from "../assets/latter.png"
-import logo from '../assets/logo2.png'
 import { Link } from 'react-router';
 import WhatIsAddaLove from '../component/WhatIsAddaLove';
+import AddaLovePoster from '../component/Poster';
+import AddaLoveLogo from '../component/AnimatedLogo';
 
 const Addy = lazy(() => import('../addy-character/AddyMascot'));
 
+function AddaLoveBrand() {
+    return (
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <AddaLoveLogo href="#top" centered={false} size="clamp(48px, 13vw, 60px)" />
+            <div aria-hidden="true" className="relative flex items-center text-lg min-[375px]:text-xl lg:text-2xl font-black italic">
+                <span className="text-transparent bg-clip-text bg-linear-to-r from-[#FF4D8D] to-[#6C3BFF]">Adda</span>
+                <span className="text-[#FF4D8D] ml-px">Love</span>
+            </div>
+        </div>
+    );
+}
+
 const AddaLoveLandingPage = () => {
     return (
-        <div className="min-h-screen bg-[#070514] text-white font-sans selection:bg-pink-500/30">
+        <div id="top" className="min-h-screen bg-[#070514] text-white font-sans selection:bg-pink-500/30">
 
             {/* Navigation */}
-            <nav className="fixed w-full z-50 bg-[#070514]/80 backdrop-blur-md border-b border-white/5 py-4 px-4 sm:px-6 lg:px-12 flex justify-between items-center">
-                <div className="flex items-center gap-1">
-                    <img src={logo} alt="" className='h-8' />
-                    <div className="relative flex items-center">
-                        <span className="text-lg font-black italic text-transparent bg-clip-text bg-linear-to-r from-[#FF4D8D] to-[#6C3BFF]">Adda</span>
-                        <span className="text-lg font-black italic text-[#FF4D8D] ml-px">Love</span>
-                    </div>
-                </div>
+            <nav className="fixed w-full z-50 bg-[#070514]/80 backdrop-blur-md border-b border-white/5 py-2.5 px-4 sm:px-6 lg:px-12 flex justify-between items-center gap-3">
+                <AddaLoveBrand />
                 <div className="hidden md:flex items-center gap-3 lg:gap-6 text-sm text-gray-300 font-medium">
                     <a href="#" className="hover:text-pink-500 transition-colors border-b-2 border-pink-500 pb-1 text-white">Home</a>
                     <a href="#about" className="hover:text-pink-500 transition-colors">About</a>
@@ -93,6 +100,10 @@ const AddaLoveLandingPage = () => {
                     {/* Background Glow */}
                     <div className="absolute inset-0 -z-10 bg-radial from-pink-600/20 via-purple-600/10 to-transparent to-70%"></div>
                 </div>
+            </section>
+            <section id="poster">
+                <AddaLovePoster/>
+
             </section>
 
             {/* About Section */}
@@ -204,13 +215,7 @@ const AddaLoveLandingPage = () => {
                 <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
                     {/* Brand Info */}
                     <div className="space-y-4">
-                        <div className="flex items-center gap-2 mb-6">
-                            <img src={logo} alt="" className='h-8' />
-                            <div className="relative flex items-center">
-                                <span className="text-lg font-black italic text-transparent bg-clip-text bg-linear-to-r from-[#FF4D8D] to-[#6C3BFF]">Adda</span>
-                                <span className="text-lg font-black italic text-[#FF4D8D] ml-px">Love</span>
-                            </div>
-                        </div>
+                        <AddaLoveBrand />
                         <p className="text-sm text-gray-400">Connecting People.</p>
                         <p className="text-sm text-gray-400">Creating Smiles.</p>
                         <p className="text-sm text-gray-400 mb-6">Building Positive Conversations.</p>
@@ -269,10 +274,6 @@ const AddaLoveLandingPage = () => {
                             <div className="flex items-center gap-3">
                                 <Mail className="w-4 h-4 text-purple-500" />
                                 <a href="mailto:hello@addalove.com"><span className="text-sm text-gray-400">hello@addalove.com</span></a>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <Phone className="w-4 h-4 text-purple-500" />
-                               <a href="tel:9477723538"><span className="text-sm text-gray-400">+91 9477723538</span></a> 
                             </div>
                             <div className="flex items-center gap-3">
                                 <Globe className="w-4 h-4 text-purple-500" />
