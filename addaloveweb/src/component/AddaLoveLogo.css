@@ -1,0 +1,185 @@
+/* ==========================================================================
+   AddaLove animated logo
+   Every class starts with "adl", so your other styles are not affected.
+   All sizes are relative: change --adl-size and everything scales with it.
+   ========================================================================== */
+
+/* Centres the logo and gives its glow room without causing sideways scrolling */
+.adl-scene { width: 100%; padding: 2rem 0; box-sizing: border-box; display: flex; justify-content: center; align-items: center; overflow: hidden; overflow: clip visible; }
+
+.adl {
+  --adl-size: min(620px, 76vw, 76svh);   /* <- logo size */
+  --adl-cycle: 8s;                       /* one conversation: pink talks, then blue replies */
+  --adl-pink: #ff2f96;
+  --adl-blue: #5a4bff;
+  display: block;
+  width: var(--adl-size);
+  flex: none;
+  position: relative;
+  border-radius: 24%;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;            /* scrolling keeps working when a swipe starts here */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.adl:focus-visible { outline: 2px solid #ff8fd0; outline-offset: 6px; }
+.adl *, .adl *::before { box-sizing: border-box; }
+.adl span, .adl i { display: block; pointer-events: none; }
+.adl img { display: block; max-width: none; pointer-events: none; }
+
+.adl-stage { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; }
+.adl-float, .adl-beat, .adl-pop, .adl-tilt, .adl-plane, .adl-hop, .adl-idle, .adl-talk, .adl-link, .adl-stars, .adl-inside, .adl-burst { position: absolute; inset: 0; }
+
+/* ---------- 3D: stacked planes ----------
+   Each plane is moved in depth and scaled back by the same amount, so at rest
+   the logo looks exactly like the original. Depth only shows when it tilts. */
+.adl-pop { perspective: 240cqw; }
+.adl-tilt { transform-style: preserve-3d; }
+.adl-plane { transform: translateZ(calc(var(--z) * 1cqw)) scale(calc(1 - var(--z) / 240)); }
+.adl-layer { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: auto; }
+.adl-layer--side { filter: brightness(.45); scale: .994; }
+
+/* ---------- Glow and shadow ---------- */
+.adl-glow { position: absolute; left: -20%; top: -20%; width: 140%; height: 140%; opacity: .55; animation: adl-glow 4s ease-in-out infinite alternate; }
+.adl-glow--awake { opacity: 0; animation: none; scale: 1.06; transition: opacity .6s; }
+/* Click and entrance wave */
+.adl-glow--wave { opacity: 0; animation: none; }
+.adl-aura { position: absolute; top: 34%; width: 74%; height: 66%; border-radius: 50%; opacity: 0; animation: adl-say-aura var(--adl-cycle) ease-in-out infinite; }
+.adl-aura--pink { left: -8%; background: radial-gradient(closest-side, rgb(255 40 150 / .5), rgb(255 40 150 / .16) 60%, transparent); }
+.adl-aura--blue { right: -8%; background: radial-gradient(closest-side, rgb(84 70 255 / .6), rgb(84 70 255 / .2) 60%, transparent); animation-delay: calc(var(--adl-cycle) / -2); }
+.adl-shadow { position: absolute; left: 24%; top: 101%; width: 52%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 60 170 / .4), rgb(110 60 255 / .2) 55%, transparent); animation: adl-shadow 6s ease-in-out infinite; }
+
+/* ---------- Heart: float and heartbeat ---------- */
+.adl-float { animation: adl-float 6s ease-in-out infinite; }
+.adl-beat { transform-origin: 50% 66%; animation: adl-beat 2.4s cubic-bezier(.35, 0, .25, 1) infinite; }
+
+/* ---------- The two characters ----------
+   Both turn around the tip of the heart, so they always stay joined there. */
+.adl-idle, .adl-talk, .adl-hop { transform-origin: 50% 96%; }
+.adl-idle--pink { animation: adl-idle 3.4s ease-in-out infinite; }
+.adl-idle--blue { animation: adl-idle 4.1s ease-in-out -1.6s infinite; }
+.adl-talk { --lean: 1; animation: adl-say-lean var(--adl-cycle) ease-in-out infinite; }
+.adl-talk--blue { --lean: -1; animation-delay: calc(var(--adl-cycle) / -2); }
+
+.adl-dot {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  border-radius: 50%; background: #060106;
+  animation: adl-say-dot var(--adl-cycle) ease-in-out calc(var(--n) * .17s) infinite;
+}
+.adl-talk--blue .adl-dot { background: #03010c; animation-delay: calc(var(--adl-cycle) / -2 + var(--n) * .17s); }
+
+/* ---------- Energy inside the heart ---------- */
+.adl-inside {
+  --heart: url("data:image/webp;base64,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");
+  -webkit-mask: var(--heart) 0 0 / 100% 100% no-repeat; mask: var(--heart) 0 0 / 100% 100% no-repeat;
+}
+.adl-inside > i { position: absolute; }
+.adl-pulse { left: 22%; top: 36%; width: 56%; height: 56%; border-radius: 50%; opacity: 0; animation: adl-say-pulse var(--adl-cycle) ease-in-out infinite; }
+.adl-pulse--pink { --go: 1; background: radial-gradient(closest-side, rgb(255 214 240 / .5), rgb(255 110 200 / .28) 45%, transparent); }
+.adl-pulse--blue { --go: -1; background: radial-gradient(closest-side, rgb(196 220 255 / .5), rgb(110 130 255 / .3) 45%, transparent); animation-delay: calc(var(--adl-cycle) / -2); }
+.adl-meet { left: 30%; top: 38%; width: 44%; height: 50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 190 255 / .55), rgb(200 80 255 / .25) 50%, transparent); opacity: 0; animation: adl-say-meet calc(var(--adl-cycle) / 2) ease-in-out infinite; }
+.adl-shine { left: -40%; top: -10%; width: 26%; height: 130%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .3), transparent); transform: rotate(20deg); animation: adl-shine 7s ease-in-out 2s infinite; }
+/* Highlight that follows the mouse */
+.adl-gloss { left: 0; top: 0; width: 60%; height: 60%; margin: -30%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .3), transparent); opacity: 0; transition: opacity .5s; transform: translate(calc(var(--gx, 50) * 1cqw), calc(var(--gy, 50) * 1cqw)); }
+
+/* ---------- Light travelling between the characters ---------- */
+.adl-spark { position: absolute; top: 60.194%; width: 0; height: 0; animation: adl-say-cross var(--adl-cycle) cubic-bezier(.45, .05, .55, .95) var(--d) infinite; }
+.adl-spark--pink { left: 35.068%; --dist: 1; --c: #ff5fc0; }
+.adl-spark--blue { left: 68.514%; --dist: -1; --c: #5f9bff; }
+.adl-spark > i {
+  position: absolute; width: calc(var(--s) * 1cqw); height: calc(var(--s) * 1cqw); margin: calc(var(--s) * -.5cqw);
+  border-radius: 50%; background: radial-gradient(closest-side, #fff 28%, var(--c) 46%, transparent);
+  opacity: 0; animation: adl-say-arc var(--adl-cycle) var(--d) infinite;
+}
+
+/* ---------- Stars ---------- */
+.adl-star { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); }
+.adl-star img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.adl-star__glow { position: absolute; inset: -55%; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent 88%); animation: adl-star-glow 3.2s ease-in-out infinite alternate; }
+.adl-star--gold { --c: rgb(255 170 70 / .55); }
+.adl-star--pink { --c: rgb(255 60 190 / .6); }
+.adl-star--blue { --c: rgb(120 115 255 / .6); }
+.adl-star--gold img { animation: adl-star-turn 6.4s ease-in-out infinite; }
+.adl-star--pink img { animation: adl-star-pulse 2.8s ease-in-out infinite; }
+.adl-star--pink .adl-star__glow { animation-duration: 1.4s; }
+.adl-star--blue { animation: adl-star-float 5.4s ease-in-out infinite; }
+.adl-star--blue img { animation: adl-star-turn 9s ease-in-out -3s infinite; }
+.adl-twinkle {
+  position: absolute; left: 96%; top: 4%; width: 1.7cqw; height: 1.7cqw; border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 20%, var(--c) 50%, transparent);
+  opacity: 0; animation: adl-twinkle 3.6s ease-in-out infinite;
+}
+.adl-twinkle:nth-of-type(2) { left: -10%; top: 18%; animation-delay: 1.1s; }
+.adl-twinkle:nth-of-type(3) { left: 78%; top: 92%; width: 1.3cqw; height: 1.3cqw; animation-delay: 2.2s; }
+
+/* ---------- Tiny sparkles floating around the logo (script.js) ---------- */
+.adl-mote { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--s) * 1cqw); height: calc(var(--s) * 1cqw); border-radius: 50%; background: radial-gradient(closest-side, #fff 15%, var(--c) 45%, transparent); opacity: 0; animation: adl-mote var(--t) linear var(--d) infinite; }
+
+/* Click burst */
+.adl-burst svg { position: absolute; overflow: visible; opacity: 0; }
+
+/* ---------- Awake: hover, touch or keyboard focus ---------- */
+.adl.is-awake .adl-glow--awake { opacity: .85; }
+.adl.is-awake .adl-gloss { opacity: 1; }
+
+/* Pause while off screen */
+.adl.is-asleep *, .adl.is-asleep { animation-play-state: paused !important; }
+
+/* Very small logos, such as in a menu bar: keep only what can be seen */
+@container (max-width: 110px) {
+  .adl-link, .adl-twinkle, .adl-mote, .adl-shadow { display: none !important; }
+}
+
+/* ---------- Keyframes. "say" ones share the conversation cycle. ---------- */
+@keyframes adl-float { 0%, 100% { transform: translateY(1.3%); } 50% { transform: translateY(-1.7%); } }
+@keyframes adl-shadow { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(.84); opacity: .55; } }
+@keyframes adl-beat { 0%, 52%, 100% { transform: scale(1); } 10% { transform: scale(1.035); } 20% { transform: scale(1.004); } 31% { transform: scale(1.024); } 42% { transform: scale(.998); } }
+@keyframes adl-glow { from { opacity: .4; } to { opacity: .72; } }
+@keyframes adl-idle { 0%, 100% { transform: translateY(.25%) scale(1); } 38% { transform: translateY(-.9%) scale(1.006, 1.01); } 62% { transform: translateY(-.6%) scale(1.004); } }
+
+@keyframes adl-say-lean {
+  0%, 48%, 100% { transform: none; }
+  6% { transform: rotate(calc(var(--lean) * -1deg)); }
+  13% { transform: rotate(calc(var(--lean) * 1.7deg)) translateY(-.6%); }
+  21% { transform: rotate(calc(var(--lean) * .3deg)); }
+  29% { transform: rotate(calc(var(--lean) * 1.9deg)) translateY(-.6%); }
+  38% { transform: rotate(calc(var(--lean) * .5deg)); }
+}
+@keyframes adl-say-dot {
+  0%, 9%, 18%, 27%, 36%, 100% { transform: none; }
+  4.5%, 13.5%, 22.5%, 31.5% { transform: translateY(-85%) scale(1.14); }
+}
+@keyframes adl-say-aura { 0%, 46%, 100% { opacity: 0; } 8%, 34% { opacity: 1; } 20% { opacity: .55; } }
+@keyframes adl-say-pulse {
+  0%, 10% { opacity: 0; transform: translateX(calc(var(--go) * -26cqw)) scale(.4); }
+  17% { opacity: 1; }
+  38% { opacity: 1; transform: translateX(calc(var(--go) * 24cqw)) scale(1.05); }
+  46%, 100% { opacity: 0; transform: translateX(calc(var(--go) * 26cqw)) scale(1.3); }
+}
+@keyframes adl-say-meet { 0%, 34%, 100% { opacity: 0; transform: scale(.6); } 56% { opacity: 1; transform: scale(1); } 84% { opacity: 0; transform: scale(1.25); } }
+@keyframes adl-say-cross { 0% { transform: none; } 24%, 100% { transform: translateX(calc(var(--dist) * (68.514 - 35.068) * 1cqw)); } }
+@keyframes adl-say-arc {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  4% { opacity: 1; }
+  12% { opacity: 1; transform: translateY(calc(var(--h) * 1cqw)) scale(1.15); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  21% { opacity: 1; }
+  24%, 100% { opacity: 0; transform: scale(.3); }
+}
+
+@keyframes adl-shine { 0% { transform: translateX(0) rotate(20deg); } 30%, 100% { transform: translateX(660%) rotate(20deg); } }
+@keyframes adl-star-glow { from { opacity: .35; } to { opacity: 1; } }
+@keyframes adl-star-turn { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(13deg) scale(1.05); } }
+@keyframes adl-star-pulse { 0%, 100% { transform: scale(.92); } 45% { transform: scale(1.12); } }
+@keyframes adl-star-float { 0%, 100% { transform: translateY(5%); } 50% { transform: translateY(-8%); } }
+@keyframes adl-twinkle { 0%, 60%, 100% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; transform: scale(1); } }
+@keyframes adl-mote { 0% { opacity: 0; transform: none; } 20%, 65% { opacity: .85; } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1cqw), -20cqw); } }
+
+/* Visitors who ask for less motion see the original, still logo */
+@media (prefers-reduced-motion: reduce) {
+  .adl *, .adl { animation: none !important; transition: none !important; }
+  .adl-shine { display: none !important; }
+}
